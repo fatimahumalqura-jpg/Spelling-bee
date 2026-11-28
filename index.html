@@ -124,10 +124,9 @@ footer{text-align:center;font-size:15px;color:#5a6390;margin-top:8px}
 
 <script>
 /* ====== SETTINGS - edit only this block ====== */
-var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAD1okbWmY0mYm3fB7JlERRVQgXqexYNkTZUHmV5oUeD5SmqIxQ_cA_5MEofD6rgx4aA/exec';           // Google Apps Script "Web app" URL (see setup steps)
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKgeAru75aBUzBGkP8cp9vS2MUY3F5QGbWoclds02ZUyqDCUOSiae0lnT-PDWvTtlPgQ/exec';           // Google Apps Script "Web app" URL (see setup steps)
 var DEADLINE   = new Date('2026-12-01T00:00:00-05:00');   // end of Monday Nov 30, 2026 (Toronto time)
 var PRICES     = { 'Shirt': 20, 'Sticker only': 10 };     // keep in sync with the Setup tab of the sheet
-var SIZES      = ['Youth S','Youth M','Youth L','Youth XL','Youth XS','Adult S','Adult M','Adult L','Adult XL','Adult XS'];
 var GRADES     = [['SK','Senior KG (SK)'],['Gr 1','Grade 1'],['Gr 2','Grade 2'],['Gr 3','Grade 3'],['Gr 4','Grade 4'],
                   ['Gr 5','Grade 5'],['Gr 6','Grade 6'],['Gr 7','Grade 7'],['Gr 8','Grade 8']];
 var MAX_KIDS   = 8;
@@ -163,9 +162,8 @@ function addKid(){
 
   var sizeWrap = el('div', {'data-f':'sizeWrap'}); sizeWrap.hidden = true;
   var l4 = el('label', {'for':'size'+n}); l4.innerHTML = 'T-shirt size <span class="req">*</span>'; sizeWrap.appendChild(l4);
-  var ss = el('select', {id:'size'+n, 'data-f':'size'}); ss.appendChild(el('option', {value:''}, 'Choose size...'));
-  SIZES.forEach(function(z){ ss.appendChild(el('option', {value:z}, z)); }); sizeWrap.appendChild(ss);
-  sizeWrap.appendChild(el('div', {'class':'hint'}, 'Youth sizes for younger children, Adult sizes for older students.')); box.appendChild(sizeWrap);
+  sizeWrap.appendChild(el('input', {type:'text', id:'size'+n, 'data-f':'size', maxlength:'30', autocomplete:'off', placeholder:'e.g. Youth M, Adult S, Age 8'}));
+  sizeWrap.appendChild(el('div', {'class':'hint'}, 'Please type the size your child wears (for example Youth M or Adult S).')); box.appendChild(sizeWrap);
 
   box.addEventListener('input', update); box.addEventListener('change', update);
   kidsEl.appendChild(box); renumber(); update();
@@ -179,7 +177,7 @@ function renumber(){
 function read(b){
   var o = b.querySelector('input[data-f=order]:checked');
   return { name: b.querySelector('[data-f=name]').value.replace(/\s+/g,' ').trim(), grade: b.querySelector('[data-f=grade]').value,
-           order: o ? o.value : '', size: b.querySelector('[data-f=size]').value };
+           order: o ? o.value : '', size: b.querySelector('[data-f=size]').value.replace(/\s+/g,' ').trim() };
 }
 function gradeLabel(v){ for (var i=0;i<GRADES.length;i++) if (GRADES[i][0]===v) return GRADES[i][1]; return v; }
 function summary(target, list){
@@ -209,7 +207,7 @@ function validate(){
     if (k.name.length < 2) return n + 'please enter the student full name.';
     if (!k.grade) return n + 'please choose the grade.';
     if (!k.order) return n + 'please choose T-shirt or Sticker only.';
-    if (k.order === 'Shirt' && !k.size) return n + 'please choose a T-shirt size.'; }
+    if (k.order === 'Shirt' && !k.size) return n + 'please type the T-shirt size.'; }
   if (!$('a1').checked || !$('a2').checked) return 'Please tick both confirmation boxes.';
   return '';
 }
