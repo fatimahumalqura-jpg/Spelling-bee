@@ -85,7 +85,7 @@ footer{text-align:center;font-size:15px;color:#5a6390;margin-top:8px}
   <label for="parent">Full name <span class="req">*</span></label>
   <input type="text" id="parent" autocomplete="name" maxlength="80">
   <label for="phone">Phone number (WhatsApp preferred) <span class="req">*</span></label>
-  <input type="tel" id="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="e.g. 647-555-0123">
+  <input type="tel" id="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="">
   <label for="email">Email <span class="req">*</span></label>
   <input type="email" id="email" autocomplete="email" maxlength="80">
  </div>
@@ -113,7 +113,7 @@ footer{text-align:center;font-size:15px;color:#5a6390;margin-top:8px}
 </form>
 
 <div id="thanks" class="card done" hidden>
- <div class="big">JazakAllah Khair!</div>
+ <div class="big">Jazakallah Khair!</div>
  <p>Your order has been received. Please send the cash to school with your child.</p>
  <div class="sum" id="thanksSum" style="text-align:left;margin:14px 0"></div>
  <button type="button" class="add" id="again">Place another order</button>
@@ -127,7 +127,7 @@ footer{text-align:center;font-size:15px;color:#5a6390;margin-top:8px}
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxAD1okbWmY0mYm3fB7JlERRVQgXqexYNkTZUHmV5oUeD5SmqIxQ_cA_5MEofD6rgx4aA/exec';           // Google Apps Script "Web app" URL (see setup steps)
 var DEADLINE   = new Date('2026-12-01T00:00:00-05:00');   // end of Monday Nov 30, 2026 (Toronto time)
 var PRICES     = { 'Shirt': 20, 'Sticker only': 10 };     // keep in sync with the Setup tab of the sheet
-var SIZES      = ['Youth S','Youth M','Youth L','Adult S','Adult M','Adult L','Adult XL'];
+var SIZES      = ['Youth S','Youth M','Youth L','Youth XL','Youth XS','Adult S','Adult M','Adult L','Adult XL','Adult XS'];
 var GRADES     = [['SK','Senior KG (SK)'],['Gr 1','Grade 1'],['Gr 2','Grade 2'],['Gr 3','Grade 3'],['Gr 4','Grade 4'],
                   ['Gr 5','Grade 5'],['Gr 6','Grade 6'],['Gr 7','Grade 7'],['Gr 8','Grade 8']];
 var MAX_KIDS   = 8;
